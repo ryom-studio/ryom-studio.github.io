@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kumbhojkar Tup Vyapari — Pure Ghee, Milk Products &amp; Sweets | Sangli Miraj MIDC</title>
+  <style>
+    :root {
+      --bg: #fbf7ef;
+      --surface: #ffffff;
+      --surface-warm: #f4ebda;
+      --border: #e5d7be;
+      --text: #2a1d10;
+      --muted: #6c5a46;
+      --gold: #b87a14;
+      --gold-dark: #935f0b;
+      --gold-soft: rgba(184, 122, 20, 0.12);
+      --wa: #1f8f4e;
+      --wa-dark: #166e3b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Preview Ribbon */
+    .ribbon {
+      background: #2a1d10;
+      color: #f3e4c8;
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 7px 14px;
+      letter-spacing: 0.02em;
+    }
+    .ribbon strong { color: #f3c46b; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(251, 247, 239, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .monogram {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, #c98a1e 0%, #8e5b09 100%);
+      color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center;
+      font-family: Georgia, serif; font-size: 1.15rem; letter-spacing: 0.02em;
+    }
+    .brand-title { font-family: Georgia, "Times New Roman", serif; font-size: 1.1rem; font-weight: 700; line-height: 1.15; }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .lang-toggle {
+      display: inline-flex; background: var(--surface-warm); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px;
+    }
+    .lang-btn {
+      border: 0; background: transparent; color: var(--muted); font-size: 0.78rem; font-weight: 600;
+      padding: 5px 11px; border-radius: 999px; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 11px 18px; border-radius: 10px; border: 1px solid transparent;
+      font-weight: 600; font-size: 0.92rem; cursor: pointer; text-decoration: none;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { background: var(--gold-dark); }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-wa:hover { background: var(--wa-dark); }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--gold); }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 38px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 30px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-block; font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--gold-dark); background: var(--gold-soft);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4.2vw, 3.05rem); line-height: 1.12; margin-bottom: 14px;
+    }
+    .hero p { color: var(--muted); font-size: 1.02rem; max-width: 52ch; margin-bottom: 22px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .hero-card {
+      background: linear-gradient(160deg, #fffaf0 0%, #f1e3c7 100%);
+      border: 1px solid var(--border); border-radius: 18px; padding: 24px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .hero-card-title { font-family: Georgia, serif; font-size: 1.2rem; color: var(--text); }
+    .info-list { list-style: none; display: grid; gap: 10px; font-size: 0.9rem; color: var(--text); }
+    .info-list li {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding-bottom: 9px; border-bottom: 1px solid rgba(229,215,190,0.8);
+    }
+    .info-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .dot {
+      width: 24px; height: 24px; border-radius: 7px; background: var(--gold-soft);
+      color: var(--gold-dark); display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; font-weight: 800; flex-shrink: 0; margin-top: 1px;
+    }
+
+    /* Sections */
+    section { padding: 34px 0; }
+    .sec-head { margin-bottom: 20px; }
+    .sec-head h2 { font-family: Georgia, serif; font-size: 1.65rem; margin-bottom: 4px; }
+    .sec-head p { color: var(--muted); font-size: 0.94rem; }
+
+    /* Product Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; display: flex; flex-direction: column; gap: 10px;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .cat-tag {
+      display: inline-block; align-self: flex-start; font-size: 0.72rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px; background: var(--surface-warm); color: var(--gold-dark);
+    }
+    .card h3 { font-family: Georgia, serif; font-size: 1.18rem; }
+    .card p { color: var(--muted); font-size: 0.89rem; }
+    .card .btn { margin-top: auto; width: 100%; padding: 9px 14px; font-size: 0.86rem; }
+
+    /* Inquiry Builder */
+    .inquiry-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start;
+    }
+    .form-grid { display: grid; gap: 12px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 0.93rem; font-family: inherit;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .preview-msg {
+      background: var(--surface-warm); border: 1px dashed var(--gold); border-radius: 12px;
+      padding: 16px; font-size: 0.88rem; white-space: pre-wrap; color: var(--text);
+    }
+
+    /* Contact Band */
+    .contact-grid {
+      background: #2a1d10; color: #f6ead4; border-radius: 18px; padding: 26px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px;
+    }
+    .contact-item small { display: block; color: #cbb692; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+    .contact-item a { color: #f3c46b; text-decoration: none; font-weight: 600; }
+    .contact-item a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 28px; border-top: 1px solid var(--border); padding: 20px 0 36px;
+      font-size: 0.8rem; color: var(--muted); display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 10px;
+    }
+
+    @media (max-width: 780px) {
+      .hero, .inquiry-box { grid-template-columns: 1fr; }
+      .hero { padding-top: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ribbon">
+    <strong>Website Concept Preview by RYOM</strong> — Prepared for Sanjay Kumbhojkar &amp; Sons (Kumbhojkar Tup Vyapari). Photos, pack sizes &amp; pricing can be customized anytime.
+  </div>
+
+  <header>
+    <div class="wrap nav">
+      <a href="#top" class="brand">
+        <span class="monogram">K</span>
+        <span>
+          <div class="brand-title" data-i18n="brandName">Kumbhojkar Tup Vyapari</div>
+          <div class="brand-sub" data-i18n="brandSub">Sanjay Kumbhojkar &amp; Sons · Miraj MIDC</div>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language toggle">
+          <button class="lang-btn active" type="button" data-lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="mr">मराठी</button>
+        </div>
+        <a href="#inquiry" class="btn btn-wa" style="padding:8px 14px;font-size:0.84rem;" data-i18n="navCta">Enquire Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <section class="hero">
+      <div>
+        <span class="eyebrow" data-i18n="eyebrow">Sangli · Miraj MIDC · W-Block</span>
+        <h1 data-i18n="heroTitle">Milk Products, Pure Ghee &amp; Traditional Sweets.</h1>
+        <p data-i18n="heroDesc">Direct retail and wholesale supply from Sanjay Kumbhojkar &amp; Sons at Plot W-4, Sangli Miraj MIDC. Browse our product range and send an instant order enquiry via WhatsApp or email.</p>
+        <div class="cta-row">
+          <a href="#products" class="btn btn-gold" data-i18n="btnCatalog">View Products</a>
+          <a href="#inquiry" class="btn btn-wa" data-i18n="btnOrder">Bulk / Retail Enquiry</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="hero-card-title" data-i18n="cardTitle">Direct Supply Details</div>
+        <ul class="info-list">
+          <li><span class="dot">1</span><span data-i18n="pt1"><strong>Unit:</strong> Plot W-4, Sangli Miraj MIDC, Miraj</span></li>
+          <li><span class="dot">2</span><span data-i18n="pt2"><strong>Categories:</strong> Milk Products, Ghee &amp; Sweets</span></li>
+          <li><span class="dot">3</span><span data-i18n="pt3"><strong>Orders:</strong> Retail, Festive &amp; Bulk Supply</span></li>
+          <li><span class="dot">4</span><span data-i18n="pt4"><strong>Direct Contact:</strong> +91 98220 36718 / +91 90962 51792</span></li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="products">
+      <div class="sec-head">
+        <h2 data-i18n="prodTitle">Our Product Range</h2>
+        <p data-i18n="prodSub">Select any category below to pre-fill a quick WhatsApp or email enquiry.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="cat-tag" data-i18n="tagGhee">Ghee / तूप</span>
+          <h3 data-i18n="p1Title">Pure Ghee (Tup)</h3>
+          <p data-i18n="p1Desc">Traditional ghee supply for households, sweet makers, caterers, and retail partners across Sangli and Miraj.</p>
+          <button class="btn btn-outline pick-btn" type="button" data-item="Pure Ghee (Tup)" data-i18n="btnAsk">Enquire for Rates</button>
+        </article>
+        <article class="card">
+          <span class="cat-tag" data-i18n="tagMilk">Dairy</span>
+          <h3 data-i18n="p2Title">Milk Products</h3>
+          <p data-i18n="p2Desc">Quality milk-based dairy products for regular retail counters, events, and institutional buyers.</p>
+          <button class="btn btn-outline pick-btn" type="button" data-item="Milk Products" data-i18n="btnAsk">Enquire for Rates</button>
+        </article>
+        <article class="card">
+          <span class="cat-tag" data-i18n="tagSweet">Festive</span>
+          <h3 data-i18n="p3Title">Traditional Sweets</h3>
+          <p data-i18n="p3Desc">Freshly prepared sweets for family functions, weddings, corporate gifting, and seasonal festivals.</p>
+          <button class="btn btn-outline pick-btn" type="button" data-item="Traditional Sweets" data-i18n="btnAsk">Enquire for Rates</button>
+        </article>
+        <article class="card">
+          <span class="cat-tag" data-i18n="tagBulk">Wholesale</span>
+          <h3 data-i18n="p4Title">Bulk &amp; Event Supply</h3>
+          <p data-i18n="p4Desc">Custom quantities for caterers, sweet shops, and regional distributors with direct MIDC dispatch.</p>
+          <button class="btn btn-outline pick-btn" type="button" data-item="Bulk & Event Supply" data-i18n="btnAsk">Request Quote</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="inquiry">
+      <div class="sec-head">
+        <h2 data-i18n="inqTitle">Quick Wholesale / Retail Enquiry</h2>
+        <p data-i18n="inqSub">Fill in your requirement to prepare an instant message for Sanjay Kumbhojkar &amp; Sons.</p>
+      </div>
+      <div class="inquiry-box">
+        <div class="form-grid">
+          <div>
+            <label for="custName" data-i18n="lblName">Your Name / Business Name</label>
+            <input id="custName" type="text" placeholder="e.g. Deshmukh Sweet Mart" />
+          </div>
+          <div>
+            <label for="itemSelect" data-i18n="lblItem">Product Category</label>
+            <select id="itemSelect">
+              <option value="Pure Ghee (Tup)">Pure Ghee (Tup)</option>
+              <option value="Milk Products">Milk Products</option>
+              <option value="Traditional Sweets">Traditional Sweets</option>
+              <option value="Bulk & Event Supply">Bulk &amp; Event Supply</option>
+            </select>
+          </div>
+          <div>
+            <label for="orderType" data-i18n="lblType">Order Type</label>
+            <select id="orderType">
+              <option value="Wholesale / Bulk">Wholesale / Bulk</option>
+              <option value="Retail / Family Order">Retail / Family Order</option>
+              <option value="Wedding / Event Requirement">Wedding / Event Requirement</option>
+            </select>
+          </div>
+          <div>
+            <label for="notes" data-i18n="lblNotes">Quantity or Delivery Note (Optional)</label>
+            <textarea id="notes" placeholder="e.g. 25 kg pack requirement for next week in Sangli"></textarea>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <label data-i18n="lblPreview">Ready-to-Send Enquiry Message</label>
+          <div class="preview-msg" id="msgPreview"></div>
+          <div class="cta-row">
+            <a id="waLink" class="btn btn-wa" target="_blank" rel="noopener" data-i18n="btnSendWa">Send on WhatsApp</a>
+            <a id="mailLink" class="btn btn-outline" data-i18n="btnSendMail">Send via Email</a>
+          </div>
+          <small style="color:var(--muted);font-size:0.78rem;" data-i18n="noteDirect">Opens your WhatsApp or email app directly with this message pre-filled.</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-grid">
+        <div class="contact-item">
+          <small data-i18n="cAddrLbl">Address</small>
+          <div>Plot W-4, Sangli Miraj MIDC<br />Miraj, Dist. Sangli, Maharashtra</div>
+        </div>
+        <div class="contact-item">
+          <small data-i18n="cPhoneLbl">Phone</small>
+          <div><a href="tel:+919822036718">+91 98220 36718</a><br /><a href="tel:+919096251792">+91 90962 51792</a><br /><a href="tel:+912332644669">0233-2644669</a></div>
+        </div>
+        <div class="contact-item">
+          <small data-i18n="cEmailLbl">Email</small>
+          <div><a href="mailto:kumbhojkartupvyapari@gmail.com">kumbhojkartupvyapari@gmail.com</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© Sanjay Kumbhojkar &amp; Sons (Kumbhojkar Tup Vyapari) · Concept Preview</span>
+    <span>Designed by RYOM Studio</span>
+  </footer>
+
+  <script>
+    const I18N = {
+      en: {
+        brandName: "Kumbhojkar Tup Vyapari",
+        brandSub: "Sanjay Kumbhojkar & Sons · Miraj MIDC",
+        navCta: "Enquire Now",
+        eyebrow: "Sangli · Miraj MIDC · W-Block",
+        heroTitle: "Milk Products, Pure Ghee & Traditional Sweets.",
+        heroDesc: "Direct retail and wholesale supply from Sanjay Kumbhojkar & Sons at Plot W-4, Sangli Miraj MIDC. Browse our product range and send an instant order enquiry via WhatsApp or email.",
+        btnCatalog: "View Products",
+        btnOrder: "Bulk / Retail Enquiry",
+        cardTitle: "Direct Supply Details",
+        pt1: "<strong>Unit:</strong> Plot W-4, Sangli Miraj MIDC, Miraj",
+        pt2: "<strong>Categories:</strong> Milk Products, Ghee & Sweets",
+        pt3: "<strong>Orders:</strong> Retail, Festive & Bulk Supply",
+        pt4: "<strong>Direct Contact:</strong> +91 98220 36718 / +91 90962 51792",
+        prodTitle: "Our Product Range",
+        prodSub: "Select any category below to pre-fill a quick WhatsApp or email enquiry.",
+        tagGhee: "Ghee / तूप", tagMilk: "Dairy", tagSweet: "Festive", tagBulk: "Wholesale",
+        p1Title: "Pure Ghee (Tup)",
+        p1Desc: "Traditional ghee supply for households, sweet makers, caterers, and retail partners across Sangli and Miraj.",
+        p2Title: "Milk Products",
+        p2Desc: "Quality milk-based dairy products for regular retail counters, events, and institutional buyers.",
+        p3Title: "Traditional Sweets",
+        p3Desc: "Freshly prepared sweets for family functions, weddings, corporate gifting, and seasonal festivals.",
+        p4Title: "Bulk & Event Supply",
+        p4Desc: "Custom quantities for caterers, sweet shops, and regional distributors with direct MIDC dispatch.",
+        btnAsk: "Enquire for Rates",
+        inqTitle: "Quick Wholesale / Retail Enquiry",
+        inqSub: "Fill in your requirement to prepare an instant message for Sanjay Kumbhojkar & Sons.",
+        lblName: "Your Name / Business Name",
+        lblItem: "Product Category",
+        lblType: "Order Type",
+        lblNotes: "Quantity or Delivery Note (Optional)",
+        lblPreview: "Ready-to-Send Enquiry Message",
+        btnSendWa: "Send on WhatsApp",
+        btnSendMail: "Send via Email",
+        noteDirect: "Opens your WhatsApp or email app directly with this message pre-filled.",
+        cAddrLbl: "Address", cPhoneLbl: "Phone", cEmailLbl: "Email"
+      },
+      mr: {
+        brandName: "कुंभोजकर तूप व्यापारी",
+        brandSub: "संजय कुंभोजकर अँड सन्स · मिरज MIDC",
+        navCta: "चौकशी करा",
+        eyebrow: "सांगली · मिरज MIDC · W-ब्लॉक",
+        heroTitle: "दुग्धजन्य पदार्थ, शुद्ध तूप आणि पारंपारिक मिठाई.",
+        heroDesc: "प्लॉट W-4, सांगली मिरज MIDC येथून थेट किरकोळ व होलसेल पुरवठा. आमची उत्पादने पहा आणि WhatsApp किंवा ईमेलद्वारे त्वरित ऑर्डर चौकशी पाठवा.",
+        btnCatalog: "उत्पादने पहा",
+        btnOrder: "होलसेल / किरकोळ चौकशी",
+        cardTitle: "थेट संपर्क तपशील",
+        pt1: "<strong>पत्ता:</strong> प्लॉट W-4, सांगली मिरज MIDC, मिरज",
+        pt2: "<strong>उत्पादने:</strong> दुग्धजन्य पदार्थ, तूप आणि मिठाई",
+        pt3: "<strong>ऑर्डर:</strong> किरकोळ, सण-समारंभ आणि होलसेल पुरवठा",
+        pt4: "<strong>संपर्क:</strong> +91 98220 36718 / +91 90962 51792",
+        prodTitle: "आमची प्रमुख उत्पादने",
+        prodSub: "त्वरित चौकशीसाठी खालीलपैकी कोणतीही श्रेणी निवडा.",
+        tagGhee: "शुद्ध तूप", tagMilk: "डेअरी", tagSweet: "सण-समारंभ", tagBulk: "होलसेल",
+        p1Title: "शुद्ध तूप",
+        p1Desc: "सांगली आणि मिरज परिसरातील घरगुती ग्राहक, मिठाई विक्रेते, केटरर्स आणि किरकोळ दुकानदारांसाठी तूप पुरवठा.",
+        p2Title: "दुग्धजन्य पदार्थ",
+        p2Desc: "दैनंदिन किरकोळ विक्री, कार्यक्रमांसाठी आणि मोठ्या ऑर्डरसाठी दर्जेदार दुग्धजन्य पदार्थ.",
+        p3Title: "पारंपारिक मिठाई",
+        p3Desc: "लग्नसमारंभ, घरगुती कार्यक्रम आणि सणांसाठी ताजी पारंपारिक मिठाई.",
+        p4Title: "होलसेल व कार्यक्रम पुरवठा",
+        p4Desc: "केटरर्स, मिठाई दुकाने आणि वितरकांसाठी मिरज MIDC येथून थेट मोठ्या प्रमाणात पुरवठा.",
+        btnAsk: "दराबद्दल चौकशी करा",
+        inqTitle: "त्वरित होलसेल / किरकोळ चौकशी",
+        inqSub: "संजय कुंभोजकर अँड सन्स यांना संदेश पाठवण्यासाठी तुमची माहिती भरा.",
+        lblName: "तुमचे नाव / व्यवसायाचे नाव",
+        lblItem: "उत्पादन श्रेणी",
+        lblType: "ऑर्डरचा प्रकार",
+        lblNotes: "प्रमाण किंवा इतर माहिती (ऐच्छिक)",
+        lblPreview: "पाठवण्यासाठी तयार संदेश",
+        btnSendWa: "WhatsApp वर पाठवा",
+        btnSendMail: "ईमेलद्वारे पाठवा",
+        noteDirect: "हा संदेश आपोआप तयार होऊन तुमचे WhatsApp किंवा ईमेल अ‍ॅप उघडेल.",
+        cAddrLbl: "पत्ता", cPhoneLbl: "फोन", cEmailLbl: "ईमेल"
+      }
+    };
+
+    let lang = "en";
+    const custName = document.getElementById("custName");
+    const itemSelect = document.getElementById("itemSelect");
+    const orderType = document.getElementById("orderType");
+    const notes = document.getElementById("notes");
+    const msgPreview = document.getElementById("msgPreview");
+    const waLink = document.getElementById("waLink");
+    const mailLink = document.getElementById("mailLink");
+
+    function updateMsg() {
+      const name = custName.value.trim() || "a customer";
+      const item = itemSelect.value;
+      const type = orderType.value;
+      const note = notes.value.trim();
+      const text = lang === "mr"
+        ? `नमस्कार संजय कुंभोजकर अँड सन्स,\n\nमी ${name}. मला ${item} (${type}) चे दर आणि उपलब्धतेबद्दल माहिती हवी आहे.${note ? `\nतपशील: ${note}` : ""}\n\nकृपया संपर्क साधा.`
+        : `Namaskar Sanjay Kumbhojkar & Sons,\n\nThis is ${name}. I would like to enquire about rates and availability for ${item} (${type}).${note ? `\nDetails: ${note}` : ""}\n\nPlease share details.`;
+      msgPreview.textContent = text;
+      waLink.href = "https://web.whatsapp.com/send?phone=919822036718&text=" + encodeURIComponent(text);
+      mailLink.href = "mailto:kumbhojkartupvyapari@gmail.com?subject=" + encodeURIComponent("Product Enquiry — " + item) + "&body=" + encodeURIComponent(text);
+    }
+
+    function applyLang(l) {
+      lang = l;
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === l));
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[l][key]) el.innerHTML = I18N[l][key];
+      });
+      updateMsg();
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(b => b.onclick = () => applyLang(b.dataset.lang));
+    document.querySelectorAll(".pick-btn").forEach(b => b.onclick = () => {
+      itemSelect.value = b.dataset.item;
+      updateMsg();
+      document.getElementById("inquiry").scrollIntoView({ behavior: "smooth" });
+    });
+    [custName, itemSelect, orderType, notes].forEach(el => el.addEventListener("input", updateMsg));
+
+    applyLang("en");
+  </script>
+</body>
+</html>
