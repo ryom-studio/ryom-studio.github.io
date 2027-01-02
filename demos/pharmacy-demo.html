@@ -128,28 +128,34 @@
 
     .note { font-size: 11px; color: var(--muted); margin-bottom: 20px; }
 
-    .cta {
+    .contact-panel {
       background: var(--brand);
       color: #FFFFFF;
       border-radius: var(--radius);
-      padding: 18px 20px;
+      padding: 24px 20px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .cta p { font-size: 14px; }
-    .btn {
-      background: #FFFFFF;
-      color: var(--brand);
+    .contact-panel h2 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+    .contact-panel p { font-size: 14px; color: #FFFFFF; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .contact-btn {
+      display: inline-block;
       text-decoration: none;
       font-size: 13px;
       font-weight: 600;
-      padding: 9px 15px;
+      padding: 10px 16px;
+      border: 1px solid #B48E43;
       border-radius: var(--radius);
+      transition: background-color 0.15s ease;
     }
+
+    .contact-primary { background: #FFFFFF; color: var(--brand); }
+    .contact-secondary { background: transparent; color: #FFFFFF; }
+    .contact-btn:hover { background: #B48E43; color: #0F172A; }
 
     footer {
       margin-top: 28px;
@@ -261,9 +267,16 @@
     </div>
     <p class="note">PTR = Price to Retailer · PTC = Price to Chemist/Stockist. Placeholder figures for layout demonstration only. Interactive Sample Layout · RYOM.</p>
 
-    <section class="cta">
-      <p>Need a clean UP FSDA-ready display page for your medical store?</p>
-      <a class="btn" href="https://instagram.com/ryom11.ai" target="_blank" rel="noopener noreferrer">DM @ryom11.ai</a>
+    <section class="contact-panel" aria-label="Contact RYOM">
+      <div>
+        <h2>Want a website like this for your clinic, lab, or medical store?</h2>
+        <p>Choose the easiest way to reach us about a healthcare website preview.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="contact-btn contact-primary" href="https://wa.me/919730774102?text=Hi%20RYOM%2C%20I%20saw%20your%20healthcare%20website%20demos%20and%20would%20like%20one%20for%20my%20business." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="contact-btn contact-secondary" href="https://instagram.com/ryom11.ai" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="contact-btn contact-secondary" href="mailto:rohandekarande0099@gmail.com?subject=Healthcare%20Website%20Demo%20Inquiry">Email</a>
+      </div>
     </section>
 
     <footer>

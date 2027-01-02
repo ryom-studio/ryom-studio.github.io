@@ -126,29 +126,35 @@
       color: var(--muted);
     }
 
-    .cta {
+    .contact-panel {
       margin-top: 20px;
       background: var(--brand);
       color: #FFFFFF;
       border-radius: var(--radius);
-      padding: 18px 20px;
+      padding: 24px 20px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .cta-text { font-size: 14px; }
-    .btn {
-      background: #FFFFFF;
-      color: var(--brand);
+    .contact-panel h2 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+    .contact-panel p { font-size: 14px; color: #FFFFFF; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .contact-btn {
+      display: inline-block;
       text-decoration: none;
       font-size: 13px;
       font-weight: 600;
-      padding: 9px 15px;
+      padding: 10px 16px;
+      border: 1px solid #B48E43;
       border-radius: var(--radius);
+      transition: background-color 0.15s ease;
     }
+
+    .contact-primary { background: #FFFFFF; color: var(--brand); }
+    .contact-secondary { background: transparent; color: #FFFFFF; }
+    .contact-btn:hover { background: #B48E43; color: #0F172A; }
 
     .note { margin-top: 10px; font-size: 11px; color: var(--muted); }
 
@@ -189,9 +195,16 @@
     <section class="list" id="testList" aria-label="Test Rate List"></section>
     <p class="note" id="rateNote">Sample rates shown for layout preview only. Interactive Sample Layout · RYOM.</p>
 
-    <section class="cta">
-      <div class="cta-text" id="ctaText">Need a searchable rate list for your pathology lab?</div>
-      <a class="btn" href="https://instagram.com/ryom11.ai" target="_blank" rel="noopener noreferrer" id="ctaBtn">DM @ryom11.ai</a>
+    <section class="contact-panel" aria-label="Contact RYOM">
+      <div>
+        <h2>Want a website like this for your clinic, lab, or medical store?</h2>
+        <p>Choose the easiest way to reach us about a healthcare website preview.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="contact-btn contact-primary" href="https://wa.me/919730774102?text=Hi%20RYOM%2C%20I%20saw%20your%20healthcare%20website%20demos%20and%20would%20like%20one%20for%20my%20business." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="contact-btn contact-secondary" href="https://instagram.com/ryom11.ai" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="contact-btn contact-secondary" href="mailto:rohandekarande0099@gmail.com?subject=Healthcare%20Website%20Demo%20Inquiry">Email</a>
+      </div>
     </section>
 
     <footer>
@@ -208,9 +221,7 @@
         labSub: "Mon–Sun · 7:00 AM – 8:00 PM · Same-day digital reports for routine panels.",
         placeholder: "Search test (e.g. CBC, Thyroid, Lipid, Sugar)...",
         empty: "No matching tests found.",
-        rateNote: "Sample rates shown for layout preview only. Interactive Sample Layout · RYOM.",
-        ctaText: "Need a searchable rate list for your pathology lab?",
-        ctaBtn: "DM @ryom11.ai"
+        rateNote: "Sample rates shown for layout preview only. Interactive Sample Layout · RYOM."
       },
       mr: {
         homeBadge: "घरपोच नमुना संकलन उपलब्ध",
@@ -218,9 +229,7 @@
         labSub: "सोम–रवि · सकाळी ७:००–रात्री ८:०० · नियमित चाचण्यांचे अहवाल त्याच दिवशी.",
         placeholder: "चाचणी शोधा (उदा. CBC, Thyroid, Lipid, Sugar)...",
         empty: "कोणतीही चाचणी आढळली नाही.",
-        rateNote: "येथे दिलेले दर केवळ नमुन्यासाठी आहेत. Interactive Sample Layout · RYOM.",
-        ctaText: "तुमच्या लॅबसाठी अशी सर्च करण्यायोग्य दरपत्रक साईट हवी आहे का?",
-        ctaBtn: "DM @ryom11.ai"
+        rateNote: "येथे दिलेले दर केवळ नमुन्यासाठी आहेत. Interactive Sample Layout · RYOM."
       },
       hi: {
         homeBadge: "होम कलेक्शन उपलब्ध",
@@ -228,9 +237,7 @@
         labSub: "सोम–रवि · सुबह 7:00–रात 8:00 · नियमित जांच की रिपोर्ट उसी दिन।",
         placeholder: "टेस्ट खोजें (जैसे CBC, Thyroid, Lipid, Sugar)...",
         empty: "कोई मिलान करने वाला टेस्ट नहीं मिला।",
-        rateNote: "यहाँ दिखाए गए दर केवल डेमो के लिए हैं। Interactive Sample Layout · RYOM.",
-        ctaText: "क्या आपकी लैब के लिए ऐसी सर्चेबल रेट लिस्ट वेबसाइट चाहिए?",
-        ctaBtn: "DM @ryom11.ai"
+        rateNote: "यहाँ दिखाए गए दर केवल डेमो के लिए हैं। Interactive Sample Layout · RYOM."
       }
     };
 
@@ -283,8 +290,6 @@
       document.getElementById("labSub").textContent = d.labSub;
       searchBox.placeholder = d.placeholder;
       document.getElementById("rateNote").textContent = d.rateNote;
-      document.getElementById("ctaText").textContent = d.ctaText;
-      document.getElementById("ctaBtn").textContent = d.ctaBtn;
       buttons.forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
       renderList();
     }

@@ -140,26 +140,41 @@
     .booking-box h2 { font-size: 17px; margin-bottom: 6px; }
     .booking-box p { font-size: 13px; color: #E2E8F0; margin-bottom: 14px; }
 
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-
-    .btn-primary, .btn-secondary {
-      display: inline-block;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 10px 16px;
-      border-radius: var(--radius);
-      border: 1px solid transparent;
-    }
-
-    .btn-primary { background: #FFFFFF; color: var(--brand); }
-    .btn-secondary { border-color: rgba(255,255,255,0.4); color: #FFFFFF; }
-
     .note {
       margin-top: 10px;
       font-size: 11px;
       color: var(--muted);
     }
+
+    .contact-panel {
+      margin-top: 20px;
+      background: var(--brand);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-panel h2 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+    .contact-panel p { font-size: 14px; color: #FFFFFF; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .contact-btn {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border: 1px solid #B48E43;
+      border-radius: var(--radius);
+      transition: background-color 0.15s ease;
+    }
+
+    .contact-primary { background: #FFFFFF; color: var(--brand); }
+    .contact-secondary { background: transparent; color: #FFFFFF; }
+    .contact-btn:hover { background: #B48E43; color: #0F172A; }
 
     footer {
       margin-top: 28px;
@@ -208,9 +223,17 @@
     <section class="booking-box">
       <h2 id="bookTitle">Book an Appointment</h2>
       <p id="bookDesc">Confirm slot availability directly via phone or WhatsApp. No patient records are stored on this demo page.</p>
-      <div class="actions">
-        <a class="btn-primary" href="https://instagram.com/ryom11.ai" target="_blank" rel="noopener noreferrer" id="btnPrimary">Request Similar Site · @ryom11.ai</a>
-        <a class="btn-secondary" href="./index.html" id="btnSecondary">View Other Demos</a>
+    </section>
+
+    <section class="contact-panel" aria-label="Contact RYOM">
+      <div>
+        <h2>Want a website like this for your clinic, lab, or medical store?</h2>
+        <p>Choose the easiest way to reach us about a healthcare website preview.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="contact-btn contact-primary" href="https://wa.me/919730774102?text=Hi%20RYOM%2C%20I%20saw%20your%20healthcare%20website%20demos%20and%20would%20like%20one%20for%20my%20business." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="contact-btn contact-secondary" href="https://instagram.com/ryom11.ai" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="contact-btn contact-secondary" href="mailto:rohandekarande0099@gmail.com?subject=Healthcare%20Website%20Demo%20Inquiry">Email</a>
       </div>
     </section>
 
@@ -234,8 +257,6 @@
         rateNote: "Sample rates shown for layout preview only. Interactive Sample Layout · RYOM.",
         bookTitle: "Book an Appointment",
         bookDesc: "Confirm slot availability directly via phone or WhatsApp. No patient records are stored on this demo page.",
-        btnPrimary: "Request Similar Site · @ryom11.ai",
-        btnSecondary: "View Other Demos",
         rates: [
           { name: "First OPD Consultation", note: "General check-up & prescription", price: "₹300" },
           { name: "Follow-up Consultation", note: "Within 7 days of initial visit", price: "₹150" },
@@ -257,8 +278,6 @@
         rateNote: "येथे दिलेले दर केवळ नमुन्यासाठी आहेत. Interactive Sample Layout · RYOM.",
         bookTitle: "अपॉइंटमेंट बुक करा",
         bookDesc: "फोन किंवा व्हॉट्सॲपद्वारे थेट वेळेची खात्री करा. या डेमो पेजवर कोणतीही रुग्ण माहिती साठवली जात नाही.",
-        btnPrimary: "अशी वेबसाईट बनवा · @ryom11.ai",
-        btnSecondary: "इतर डेमो पहा",
         rates: [
           { name: "पहिली ओपीडी तपासणी", note: "सामान्य तपासणी व प्रिस्क्रिप्शन", price: "₹300" },
           { name: "फॉलो-अप तपासणी", note: "पहिल्या भेटीपासून ७ दिवसांच्या आत", price: "₹150" },
@@ -280,8 +299,6 @@
         rateNote: "यहाँ दिखाए गए दर केवल डेमो के लिए हैं। Interactive Sample Layout · RYOM.",
         bookTitle: "अपॉइंटमेंट बुक करें",
         bookDesc: "फोन या व्हाट्सएप के माध्यम से समय की पुष्टि करें। इस डेमो पेज पर कोई रोगी डेटा सहेजा नहीं जाता।",
-        btnPrimary: "ऐसी वेबसाइट बनवाएं · @ryom11.ai",
-        btnSecondary: "अन्य डेमो देखें",
         rates: [
           { name: "प्रथम ओपीडी परामर्श", note: "सामान्य जांच व प्रिस्क्रिप्शन", price: "₹300" },
           { name: "फॉलो-अप परामर्श", note: "पहली विज़िट के 7 दिनों के भीतर", price: "₹150" },
@@ -310,9 +327,6 @@
       document.getElementById("rateNote").textContent = d.rateNote;
       document.getElementById("bookTitle").textContent = d.bookTitle;
       document.getElementById("bookDesc").textContent = d.bookDesc;
-      document.getElementById("btnPrimary").textContent = d.btnPrimary;
-      document.getElementById("btnSecondary").textContent = d.btnSecondary;
-
       rateList.innerHTML = d.rates.map(item => `
         <div class="rate-row">
           <div>

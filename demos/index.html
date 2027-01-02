@@ -10,8 +10,8 @@
       --bg: #F8F9F7;
       --surface: #FFFFFF;
       --ink: #0F172A;
-      --muted: #475569;
-      --line: #E2E8F0;
+      --muted: #103B29;
+      --line: #B48E43;
       --brand: #103B29;
       --accent: #B48E43;
       --radius: 4px;
@@ -185,7 +185,7 @@
       margin-bottom: 32px;
     }
 
-    .cta-panel {
+    .contact-panel {
       background: var(--brand);
       color: #FFFFFF;
       border-radius: var(--radius);
@@ -195,48 +195,45 @@
       gap: 16px;
     }
 
-    .cta-panel h3 {
+    .contact-panel h2 {
       font-size: 18px;
       font-weight: 600;
       margin-bottom: 4px;
     }
 
-    .cta-panel p {
+    .contact-panel p {
       font-size: 14px;
-      color: #E2E8F0;
+      color: #FFFFFF;
     }
 
-    .cta-actions {
+    .contact-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
     }
 
-    .btn-cta {
+    .contact-btn {
       display: inline-block;
       text-decoration: none;
       font-size: 13px;
       font-weight: 600;
       padding: 10px 16px;
       border-radius: var(--radius);
-      border: 1px solid transparent;
-      transition: background 0.15s ease;
+      border: 1px solid #B48E43;
+      transition: background-color 0.15s ease;
     }
 
-    .btn-white {
+    .contact-primary {
       background: #FFFFFF;
       color: var(--brand);
     }
 
-    .btn-white:hover { background: #F1F5F9; }
-
-    .btn-outline {
+    .contact-secondary {
       background: transparent;
       color: #FFFFFF;
-      border-color: rgba(255, 255, 255, 0.45);
     }
 
-    .btn-outline:hover { background: rgba(255, 255, 255, 0.1); }
+    .contact-btn:hover { background: #B48E43; color: #0F172A; }
 
     footer {
       margin-top: 32px;
@@ -254,7 +251,7 @@
       .wrap { padding: 48px 24px 64px; }
       h1 { font-size: 30px; }
       .showcase-grid { grid-template-columns: 1fr 1fr; }
-      .cta-panel { padding: 26px 28px; }
+      .contact-panel { padding: 26px 28px; }
     }
   </style>
 </head>
@@ -376,17 +373,17 @@
         <span class="mini-arrow">View &rarr;</span>
       </a>
     </section>
-    <p class="section-note">Concept previews built by RYOM to demonstrate real layouts for healthcare businesses. Interactive Sample Layout · RYOM.</p>
+    <p class="section-note">Concept previews built by RYOM to demonstrate layouts for healthcare businesses.</p>
 
-    <section class="cta-panel" aria-label="Contact RYOM">
+    <section class="contact-panel" aria-label="Contact RYOM">
       <div>
-        <h3>Want a website like this for your clinic, lab, or medical store?</h3>
-        <p>Choose the easiest way to reach us — we reply directly with a tailored preview and timeline.</p>
+        <h2>Want a website like this for your clinic, lab, or medical store?</h2>
+        <p>Choose the easiest way to reach us about a healthcare website preview.</p>
       </div>
-      <div class="cta-actions">
-        <a class="btn-cta btn-white" href="https://wa.me/919730774102?text=Hi%20RYOM%2C%20I%20saw%20your%20healthcare%20website%20demos%20and%20would%20like%20one%20for%20my%20business." target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
-        <a class="btn-cta btn-outline" href="https://instagram.com/ryom11.ai" target="_blank" rel="noopener noreferrer">DM @ryom11.ai</a>
-        <a class="btn-cta btn-outline" href="mailto:rohandekarande0099@gmail.com?subject=Healthcare%20Website%20Demo%20Inquiry">Email RYOM</a>
+      <div class="contact-actions">
+        <a class="contact-btn contact-primary" href="https://wa.me/919730774102?text=Hi%20RYOM%2C%20I%20saw%20your%20healthcare%20website%20demos%20and%20would%20like%20one%20for%20my%20business." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="contact-btn contact-secondary" href="https://instagram.com/ryom11.ai" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="contact-btn contact-secondary" href="mailto:rohandekarande0099@gmail.com?subject=Healthcare%20Website%20Demo%20Inquiry">Email</a>
       </div>
     </section>
 
