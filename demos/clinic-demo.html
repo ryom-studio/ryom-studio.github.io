@@ -10,7 +10,7 @@
       --surface: #FFFFFF;
       --ink: #0F172A;
       --muted: #475569;
-      --line: #E2E8F0;
+      --line: #B48E43;
       --brand: #103B29;
       --accent: #B48E43;
       --radius: 4px;
@@ -18,20 +18,24 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
+      min-width: 320px;
       font-family: var(--font);
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.5;
+      font-size: 16px;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
-    .wrap { max-width: 680px; margin: 0 auto; padding: 20px 16px 48px; }
+    .wrap { width: min(100%, 680px); margin: 0 auto; padding: 20px 16px 48px; }
 
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--line);
@@ -39,7 +43,11 @@
     }
 
     .back {
-      font-size: 13px;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 4px;
+      font-size: 15px;
       font-weight: 600;
       color: var(--brand);
       text-decoration: none;
@@ -47,6 +55,7 @@
 
     .lang-switch {
       display: inline-flex;
+      max-width: 100%;
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: var(--surface);
@@ -56,8 +65,9 @@
     .lang-btn {
       border: 0;
       background: transparent;
-      padding: 6px 10px;
-      font-size: 12px;
+      min-height: 46px;
+      padding: 8px 10px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
@@ -77,7 +87,7 @@
     }
 
     .eyebrow {
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -85,22 +95,22 @@
       margin-bottom: 6px;
     }
 
-    h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
-    .sub { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+    h1 { font-size: 24px; font-weight: 700; margin-bottom: 6px; overflow-wrap: anywhere; }
+    .sub { font-size: 16px; color: var(--muted); margin-bottom: 14px; }
 
     .meta-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
       gap: 10px;
       padding-top: 12px;
       border-top: 1px solid var(--line);
-      font-size: 13px;
+      font-size: 15px;
     }
 
-    .meta-label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .meta-label { color: var(--muted); font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; }
 
     .section-title {
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.07em;
@@ -125,8 +135,8 @@
     }
 
     .rate-row:last-child { border-bottom: 0; }
-    .service-name { font-size: 14px; font-weight: 600; }
-    .service-note { font-size: 12px; color: var(--muted); }
+    .service-name { font-size: 15px; font-weight: 600; }
+    .service-note { font-size: 14px; color: var(--muted); }
     .price { font-size: 15px; font-weight: 700; color: var(--brand); white-space: nowrap; }
 
     .booking-box {
@@ -138,11 +148,11 @@
     }
 
     .booking-box h2 { font-size: 17px; margin-bottom: 6px; }
-    .booking-box p { font-size: 13px; color: #E2E8F0; margin-bottom: 14px; }
+    .booking-box p { font-size: 15px; color: #FFFFFF; }
 
     .note {
       margin-top: 10px;
-      font-size: 11px;
+      font-size: 14px;
       color: var(--muted);
     }
 
@@ -159,17 +169,21 @@
 
     .contact-panel h2 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
     .contact-panel p { font-size: 14px; color: #FFFFFF; }
-    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .contact-actions { display: grid; grid-template-columns: 1fr; gap: 10px; }
 
     .contact-btn {
-      display: inline-block;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       text-decoration: none;
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 600;
       padding: 10px 16px;
       border: 1px solid #B48E43;
       border-radius: var(--radius);
       transition: background-color 0.15s ease;
+      text-align: center;
     }
 
     .contact-primary { background: #FFFFFF; color: var(--brand); }
@@ -180,12 +194,19 @@
       margin-top: 28px;
       padding-top: 14px;
       border-top: 1px solid var(--line);
-      font-size: 12px;
+      font-size: 14px;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
+    }
+
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    @media (min-width: 600px) {
+      .meta-row { grid-template-columns: 1fr 1fr; }
+      .contact-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -221,8 +242,8 @@
     <p class="note" id="rateNote">Sample rates shown for layout preview only. Interactive Sample Layout · RYOM.</p>
 
     <section class="booking-box">
-      <h2 id="bookTitle">Book an Appointment</h2>
-      <p id="bookDesc">Confirm slot availability directly via phone or WhatsApp. No patient records are stored on this demo page.</p>
+      <h2 id="bookTitle">Appointment Inquiry Sample</h2>
+      <p id="bookDesc">A sample appointment inquiry block. This demo does not confirm appointments or collect patient information; use the contact options below to ask about a similar website.</p>
     </section>
 
     <section class="contact-panel" aria-label="Contact RYOM">
@@ -231,15 +252,15 @@
         <p>Choose the easiest way to reach us about a healthcare website preview.</p>
       </div>
       <div class="contact-actions">
-        <a class="contact-btn contact-primary" href="https://wa.me/919730774102?text=Hi%20RYOM%2C%20I%20saw%20your%20healthcare%20website%20demos%20and%20would%20like%20one%20for%20my%20business." target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="contact-btn contact-secondary" href="https://instagram.com/ryom11.ai" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a class="contact-btn contact-secondary" href="mailto:rohandekarande0099@gmail.com?subject=Healthcare%20Website%20Demo%20Inquiry">Email</a>
+        <a class="contact-btn contact-primary" href="https://wa.me/919730774102?text=Hi%20RYOM%2C%20I%20run%20a%20clinic%20or%20doctor%27s%20practice%20and%20would%20like%20a%20free%20website%20preview%20concept." target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+        <a class="contact-btn contact-secondary" href="https://instagram.com/ryom11.ai" target="_blank" rel="noopener noreferrer">DM @ryom11.ai</a>
+        <a class="contact-btn contact-secondary" href="mailto:rohandekarande0099@gmail.com?subject=Clinic%20Website%20Preview%20Inquiry&amp;body=Hi%20RYOM%2C%20I%20run%20a%20clinic%20or%20doctor%27s%20practice%20and%20would%20like%20a%20free%20website%20preview%20concept.">Email RYOM</a>
       </div>
     </section>
 
     <footer>
       <span>Interactive Sample Layout · RYOM</span>
-      <span>Prepared for pricing-transparency readiness</span>
+      <span>Sample layout for potential pricing-transparency requirements</span>
     </footer>
   </main>
 
@@ -255,8 +276,8 @@
         valLocation: "Station Road, [City], Maharashtra",
         rateHeading: "Indicative Consultation & Procedure Rates",
         rateNote: "Sample rates shown for layout preview only. Interactive Sample Layout · RYOM.",
-        bookTitle: "Book an Appointment",
-        bookDesc: "Confirm slot availability directly via phone or WhatsApp. No patient records are stored on this demo page.",
+        bookTitle: "Appointment Inquiry Sample",
+        bookDesc: "A sample appointment inquiry block. This demo does not confirm appointments or collect patient information; use the contact options below to ask about a similar website.",
         rates: [
           { name: "First OPD Consultation", note: "General check-up & prescription", price: "₹300" },
           { name: "Follow-up Consultation", note: "Within 7 days of initial visit", price: "₹150" },
@@ -276,8 +297,8 @@
         valLocation: "स्टेशन रोड, [शहर], महाराष्ट्र",
         rateHeading: "अंदाजित तपासणी व सेवा दरपत्रक",
         rateNote: "येथे दिलेले दर केवळ नमुन्यासाठी आहेत. Interactive Sample Layout · RYOM.",
-        bookTitle: "अपॉइंटमेंट बुक करा",
-        bookDesc: "फोन किंवा व्हॉट्सॲपद्वारे थेट वेळेची खात्री करा. या डेमो पेजवर कोणतीही रुग्ण माहिती साठवली जात नाही.",
+        bookTitle: "अपॉइंटमेंट चौकशीचा नमुना",
+        bookDesc: "अपॉइंटमेंट चौकशीसाठीचा नमुना. हे डेमो अपॉइंटमेंट निश्चित करत नाही किंवा रुग्णांची माहिती गोळा करत नाही; अशाच वेबसाईटबद्दल चौकशी करण्यासाठी खालील संपर्क पर्याय वापरा.",
         rates: [
           { name: "पहिली ओपीडी तपासणी", note: "सामान्य तपासणी व प्रिस्क्रिप्शन", price: "₹300" },
           { name: "फॉलो-अप तपासणी", note: "पहिल्या भेटीपासून ७ दिवसांच्या आत", price: "₹150" },
@@ -297,8 +318,8 @@
         valLocation: "स्टेशन रोड, [शहर], महाराष्ट्र",
         rateHeading: "परामर्श एवं जांच का अनुमानित दर पत्रक",
         rateNote: "यहाँ दिखाए गए दर केवल डेमो के लिए हैं। Interactive Sample Layout · RYOM.",
-        bookTitle: "अपॉइंटमेंट बुक करें",
-        bookDesc: "फोन या व्हाट्सएप के माध्यम से समय की पुष्टि करें। इस डेमो पेज पर कोई रोगी डेटा सहेजा नहीं जाता।",
+        bookTitle: "अपॉइंटमेंट पूछताछ का नमूना",
+        bookDesc: "अपॉइंटमेंट पूछताछ के लिए एक नमूना। यह डेमो अपॉइंटमेंट की पुष्टि या रोगी की जानकारी एकत्र नहीं करता; ऐसी वेबसाइट के बारे में पूछने के लिए नीचे दिए संपर्क विकल्प चुनें।",
         rates: [
           { name: "प्रथम ओपीडी परामर्श", note: "सामान्य जांच व प्रिस्क्रिप्शन", price: "₹300" },
           { name: "फॉलो-अप परामर्श", note: "पहली विज़िट के 7 दिनों के भीतर", price: "₹150" },

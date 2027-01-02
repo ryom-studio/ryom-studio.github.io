@@ -10,52 +10,60 @@
       --surface: #FFFFFF;
       --ink: #0F172A;
       --muted: #475569;
-      --line: #E2E8F0;
+      --line: #B48E43;
       --brand: #103B29;
       --accent: #B48E43;
-      --ok-bg: #E6F2EC;
+      --ok-bg: #FFFFFF;
       --ok-ink: #103B29;
-      --low-bg: #FEF3C7;
-      --low-ink: #92400E;
+      --low-bg: #FFFFFF;
+      --low-ink: #0F172A;
       --radius: 4px;
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
+      min-width: 320px;
       font-family: var(--font);
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.5;
+      font-size: 16px;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
-    .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+    .wrap { width: min(100%, 720px); margin: 0 auto; padding: 20px 16px 48px; }
 
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--line);
       margin-bottom: 20px;
     }
 
-    .back { font-size: 13px; font-weight: 600; color: var(--brand); text-decoration: none; }
+    .back { min-height: 46px; display: inline-flex; align-items: center; padding: 6px 4px; font-size: 15px; font-weight: 600; color: var(--brand); text-decoration: none; }
     .pill {
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--muted);
       border: 1px solid var(--line);
-      padding: 3px 8px;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
       background: var(--surface);
       border-radius: var(--radius);
     }
 
-    header h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
-    header p { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+    header h1 { font-size: 24px; font-weight: 700; margin-bottom: 4px; overflow-wrap: anywhere; }
+    header p { font-size: 16px; color: var(--muted); margin-bottom: 18px; }
 
     .grid-2 {
       display: grid;
@@ -72,7 +80,7 @@
     }
 
     .panel-num {
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.08em;
       color: var(--accent);
@@ -80,8 +88,8 @@
       margin-bottom: 4px;
     }
 
-    .panel h2 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
-    .kv { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
+    .panel h2 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .kv { font-size: 15px; color: var(--muted); display: grid; gap: 4px; overflow-wrap: anywhere; }
     .kv strong { color: var(--ink); font-weight: 600; }
 
     .table-wrap {
@@ -96,7 +104,7 @@
       width: 100%;
       border-collapse: collapse;
       min-width: 520px;
-      font-size: 13px;
+      font-size: 14px;
     }
 
     th, td {
@@ -106,27 +114,29 @@
     }
 
     th {
-      font-size: 11px;
+      font-size: 14px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--muted);
-      background: #F1F5F9;
+      background: #F8F9F7;
     }
 
     tr:last-child td { border-bottom: 0; }
 
     .status {
       display: inline-block;
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 700;
-      padding: 2px 8px;
+      min-height: 32px;
+      padding: 4px 8px;
       border-radius: var(--radius);
+      border: 1px solid var(--accent);
     }
 
     .status-ok { background: var(--ok-bg); color: var(--ok-ink); }
     .status-low { background: var(--low-bg); color: var(--low-ink); }
 
-    .note { font-size: 11px; color: var(--muted); margin-bottom: 20px; }
+    .note { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
 
     .contact-panel {
       background: var(--brand);
@@ -140,17 +150,21 @@
 
     .contact-panel h2 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
     .contact-panel p { font-size: 14px; color: #FFFFFF; }
-    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .contact-actions { display: grid; grid-template-columns: 1fr; gap: 10px; }
 
     .contact-btn {
-      display: inline-block;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       text-decoration: none;
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 600;
       padding: 10px 16px;
       border: 1px solid #B48E43;
       border-radius: var(--radius);
       transition: background-color 0.15s ease;
+      text-align: center;
     }
 
     .contact-primary { background: #FFFFFF; color: var(--brand); }
@@ -161,7 +175,7 @@
       margin-top: 28px;
       padding-top: 14px;
       border-top: 1px solid var(--line);
-      font-size: 12px;
+      font-size: 14px;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
@@ -171,7 +185,9 @@
 
     @media (min-width: 600px) {
       .grid-2 { grid-template-columns: 1fr 1fr; }
+      .contact-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -273,15 +289,15 @@
         <p>Choose the easiest way to reach us about a healthcare website preview.</p>
       </div>
       <div class="contact-actions">
-        <a class="contact-btn contact-primary" href="https://wa.me/919730774102?text=Hi%20RYOM%2C%20I%20saw%20your%20healthcare%20website%20demos%20and%20would%20like%20one%20for%20my%20business." target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="contact-btn contact-secondary" href="https://instagram.com/ryom11.ai" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a class="contact-btn contact-secondary" href="mailto:rohandekarande0099@gmail.com?subject=Healthcare%20Website%20Demo%20Inquiry">Email</a>
+        <a class="contact-btn contact-primary" href="https://wa.me/919730774102?text=Hi%20RYOM%2C%20I%20run%20a%20medical%20store%20or%20pharmacy%20and%20would%20like%20a%20free%20website%20preview%20concept." target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+        <a class="contact-btn contact-secondary" href="https://instagram.com/ryom11.ai" target="_blank" rel="noopener noreferrer">DM @ryom11.ai</a>
+        <a class="contact-btn contact-secondary" href="mailto:rohandekarande0099@gmail.com?subject=Medical%20Store%20Website%20Preview%20Inquiry&amp;body=Hi%20RYOM%2C%20I%20run%20a%20medical%20store%20or%20pharmacy%20and%20would%20like%20a%20free%20website%20preview%20concept.">Email RYOM</a>
       </div>
     </section>
 
     <footer>
       <span>Interactive Sample Layout · RYOM</span>
-      <span>Verify current UP FSDA requirements before publishing live rates</span>
+      <span>Sample layout only; verify current UP FSDA requirements before publishing live information</span>
     </footer>
   </main>
 </body>
