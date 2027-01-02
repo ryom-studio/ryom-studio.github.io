@@ -3,139 +3,397 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RYOM Studio — Live Client Demos</title>
-  <meta name="description" content="Live client previews and web application demos by RYOM — Web, Software & Automation Studio in Maharashtra, India." />
+  <title>RYOM — Healthcare Interactive Demos</title>
+  <meta name="description" content="Explore interactive healthcare sample layouts and live previews built by RYOM for clinics, pathology labs, dental centres, and medical stores." />
   <style>
     :root {
-      --bg: #F7F8F5;
+      --bg: #F8F9F7;
       --surface: #FFFFFF;
-      --ink: #14251F;
-      --muted: #4A5D54;
-      --accent: #263B32;
-      --gold: #D4AF37;
-      --border: #DCE2DC;
+      --ink: #0F172A;
+      --muted: #475569;
+      --line: #E2E8F0;
+      --brand: #103B29;
+      --accent: #B48E43;
+      --radius: 4px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
+      font-family: var(--font);
+      background-color: var(--bg);
       color: var(--ink);
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
-    header {
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-      padding: 1.25rem 1.5rem;
-    }
+
     .wrap {
-      max-width: 960px;
+      max-width: 740px;
       margin: 0 auto;
-      width: 100%;
+      padding: 32px 20px 56px;
     }
-    .brand {
+
+    header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+    }
+
+    .brand-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      margin-bottom: 18px;
     }
-    .brand-name {
-      font-size: 1.125rem;
+
+    .wordmark {
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--ink);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brand);
     }
-    .badge {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      color: var(--accent);
-      background: var(--bg);
+
+    .tag {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 3px 8px;
+      background: var(--surface);
+      border-radius: var(--radius);
     }
-    main {
-      flex: 1;
-      padding: 3.5rem 1.5rem;
-    }
+
     h1 {
-      font-size: clamp(1.85rem, 4vw, 2.75rem);
-      line-height: 1.15;
-      margin-bottom: 1rem;
-      color: var(--ink);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 10px;
     }
-    p.lead {
-      font-size: 1.05rem;
+
+    .lead {
+      font-size: 15px;
       color: var(--muted);
       max-width: 60ch;
-      margin-bottom: 2.5rem;
     }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
     .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 32px;
     }
+
     .card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: border-color 0.15s ease;
     }
+
+    .card:hover, .card:focus-visible {
+      border-color: var(--brand);
+      outline: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .card-index {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    .card-meta {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
     .card h2 {
-      font-size: 1.05rem;
-      margin-bottom: 0.4rem;
-      color: var(--ink);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
     }
+
     .card p {
-      font-size: 0.92rem;
+      font-size: 14px;
       color: var(--muted);
+      margin-bottom: 14px;
     }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 1.25rem 1.5rem;
-      font-size: 0.85rem;
+
+    .card-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--brand);
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .mini-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      transition: border-color 0.15s ease;
+    }
+
+    .mini-card:hover { border-color: var(--brand); }
+    .mini-title { font-size: 14px; font-weight: 600; }
+    .mini-sub { font-size: 12px; color: var(--muted); }
+    .mini-arrow { font-size: 13px; font-weight: 600; color: var(--brand); white-space: nowrap; }
+
+    .section-note {
+      font-size: 11px;
       color: var(--muted);
-      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .cta-panel {
+      background: var(--brand);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cta-panel h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .cta-panel p {
+      font-size: 14px;
+      color: #E2E8F0;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-cta {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      transition: background 0.15s ease;
+    }
+
+    .btn-white {
+      background: #FFFFFF;
+      color: var(--brand);
+    }
+
+    .btn-white:hover { background: #F1F5F9; }
+
+    .btn-outline {
+      background: transparent;
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.1); }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .wrap { padding: 48px 24px 64px; }
+      h1 { font-size: 30px; }
+      .showcase-grid { grid-template-columns: 1fr 1fr; }
+      .cta-panel { padding: 26px 28px; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap brand">
-      <span class="brand-name">RYOM STUDIO</span>
-      <span class="badge">Live Client Demos</span>
-    </div>
-  </header>
-
-  <main>
-    <div class="wrap">
-      <h1>Client Preview &amp; Demo Hub</h1>
-      <p class="lead">
-        Isolated, fast-loading live previews for RYOM web, software, and automation projects.
-        Shared demo links point directly to each client workspace under <code>/demos/&lt;client&gt;/</code>.
-      </p>
-
-      <div class="grid">
-        <section class="card">
-          <h2>How Demos Are Organized</h2>
-          <p>Each client preview lives in its own subfolder inside <code>demos/</code> so builds remain isolated and easy to archive after approval.</p>
-        </section>
-        <section class="card">
-          <h2>Zero-Cost Hosting</h2>
-          <p>Served statically via GitHub Pages with <code>.nojekyll</code> enabled for clean HTML, CSS, JS, and single-page app assets.</p>
-        </section>
-        <section class="card">
-          <h2>Contact RYOM</h2>
-          <p>Web, Software &amp; Automation Studio — Maharashtra, India.</p>
-        </section>
+  <main class="wrap">
+    <header>
+      <div class="brand-row">
+        <span class="wordmark">RYOM</span>
+        <span class="tag">Healthcare Demos</span>
       </div>
-    </div>
-  </main>
+      <h1>Interactive Medical &amp; Pharmacy Previews</h1>
+      <p class="lead">
+        Tap any sample layout below to preview mobile-first multilingual rate cards, searchable test directories, and pharmacy compliance tables directly in your browser.
+      </p>
+    </header>
 
-  <footer>
-    <div class="wrap">&copy; 2026 RYOM Studio. All preview builds are confidential to their respective clients.</div>
-  </footer>
+    <div class="section-label">Core Interactive Sample Templates</div>
+    <section class="grid" aria-label="Sample Layouts">
+      <a class="card" href="./clinic-demo.html">
+        <div class="card-top">
+          <span class="card-index">01</span>
+          <span class="card-meta">EN · मराठी · हिंदी</span>
+        </div>
+        <h2>Single-Doctor Clinic</h2>
+        <p>
+          OPD, ECG, and X-Ray sample rate card with instant 3-language switching, clinic timings, and a 1-tap appointment inquiry flow.
+        </p>
+        <span class="card-link">Open Clinic Demo &rarr;</span>
+      </a>
+
+      <a class="card" href="./pathology-demo.html">
+        <div class="card-top">
+          <span class="card-index">02</span>
+          <span class="card-meta">Searchable · EN / मराठी / हिंदी</span>
+        </div>
+        <h2>Pathology Lab &amp; Home Collection</h2>
+        <p>
+          Live-searchable diagnostic test directory (CBC, Thyroid, Lipid Profile, Sugar, HbA1c) with 3-language toggle and Home Collection badge.
+        </p>
+        <span class="card-link">Open Pathology Demo &rarr;</span>
+      </a>
+
+      <a class="card" href="./pharmacy-demo.html">
+        <div class="card-top">
+          <span class="card-index">03</span>
+          <span class="card-meta">UP FSDA 4-Point Layout</span>
+        </div>
+        <h2>UP Medical Store / Pharmacy</h2>
+        <p>
+          Structured medical store layout featuring Drug Licence details, Registered Pharmacist block, Weekly Stock status table, and PTR/PTC pricing columns.
+        </p>
+        <span class="card-link">Open Pharmacy Demo &rarr;</span>
+      </a>
+    </section>
+
+    <div class="section-label">Live Healthcare Website Concepts Built by RYOM</div>
+    <section class="showcase-grid" aria-label="Healthcare Concept Previews">
+      <a class="mini-card" href="./avinash-hospital.html">
+        <div>
+          <div class="mini-title">Hospital Preview</div>
+          <div class="mini-sub">Multi-department layout</div>
+        </div>
+        <span class="mini-arrow">View &rarr;</span>
+      </a>
+
+      <a class="mini-card" href="./siddhivinayak-laboratory.html">
+        <div>
+          <div class="mini-title">Pathology Lab Preview</div>
+          <div class="mini-sub">Diagnostic lab concept</div>
+        </div>
+        <span class="mini-arrow">View &rarr;</span>
+      </a>
+
+      <a class="mini-card" href="./elika-diagnostic-pathology.html">
+        <div>
+          <div class="mini-title">Diagnostic Centre Preview</div>
+          <div class="mini-sub">Test &amp; pathology layout</div>
+        </div>
+        <span class="mini-arrow">View &rarr;</span>
+      </a>
+
+      <a class="mini-card" href="./digambar-medical-sangli.html">
+        <div>
+          <div class="mini-title">Medical Store Preview</div>
+          <div class="mini-sub">Local pharmacy concept</div>
+        </div>
+        <span class="mini-arrow">View &rarr;</span>
+      </a>
+
+      <a class="mini-card" href="./randive-diagnostic-dental.html">
+        <div>
+          <div class="mini-title">Dental &amp; Diagnostic Preview</div>
+          <div class="mini-sub">Clinic &amp; sonography layout</div>
+        </div>
+        <span class="mini-arrow">View &rarr;</span>
+      </a>
+
+      <a class="mini-card" href="./arogya-mandir-ayurvedic.html">
+        <div>
+          <div class="mini-title">Ayurvedic Clinic Preview</div>
+          <div class="mini-sub">AYUSH healthcare layout</div>
+        </div>
+        <span class="mini-arrow">View &rarr;</span>
+      </a>
+
+      <a class="mini-card" href="./magdum-pets-clinic.html">
+        <div>
+          <div class="mini-title">Veterinary Clinic Preview</div>
+          <div class="mini-sub">Pet care clinic layout</div>
+        </div>
+        <span class="mini-arrow">View &rarr;</span>
+      </a>
+
+      <a class="mini-card" href="./walvekars-pet-care.html">
+        <div>
+          <div class="mini-title">Companion Care Preview</div>
+          <div class="mini-sub">Veterinary services layout</div>
+        </div>
+        <span class="mini-arrow">View &rarr;</span>
+      </a>
+    </section>
+    <p class="section-note">Concept previews built by RYOM to demonstrate real layouts for healthcare businesses. Interactive Sample Layout · RYOM.</p>
+
+    <section class="cta-panel" aria-label="Contact RYOM">
+      <div>
+        <h3>Want a website like this for your clinic, lab, or medical store?</h3>
+        <p>Choose the easiest way to reach us — we reply directly with a tailored preview and timeline.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn-cta btn-white" href="https://wa.me/919730774102?text=Hi%20RYOM%2C%20I%20saw%20your%20healthcare%20website%20demos%20and%20would%20like%20one%20for%20my%20business." target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+        <a class="btn-cta btn-outline" href="https://instagram.com/ryom11.ai" target="_blank" rel="noopener noreferrer">DM @ryom11.ai</a>
+        <a class="btn-cta btn-outline" href="mailto:rohandekarande0099@gmail.com?subject=Healthcare%20Website%20Demo%20Inquiry">Email RYOM</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>Interactive Sample Layout · RYOM</span>
+      <span>No real patient data or live bookings collected</span>
+    </footer>
+  </main>
 </body>
 </html>
