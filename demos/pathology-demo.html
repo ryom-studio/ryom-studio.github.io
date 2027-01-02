@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pathology Lab Demo — RYOM</title>
+  <style>
+    :root {
+      --bg: #F8F9F7;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --line: #E2E8F0;
+      --brand: #103B29;
+      --accent: #B48E43;
+      --badge-bg: #E6F2EC;
+      --badge-ink: #103B29;
+      --radius: 4px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 680px; margin: 0 auto; padding: 20px 16px 48px; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+
+    .back { font-size: 13px; font-weight: 600; color: var(--brand); text-decoration: none; }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .lang-btn.active { background: var(--brand); color: #FFFFFF; }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: var(--badge-bg);
+      color: var(--badge-ink);
+      padding: 4px 10px;
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+    }
+
+    h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .sub { font-size: 14px; color: var(--muted); }
+
+    .search-wrap { margin-bottom: 14px; }
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .search-input:focus { outline: 2px solid var(--brand); outline-offset: -1px; }
+
+    .list {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--line);
+      gap: 12px;
+    }
+
+    .item:last-child { border-bottom: 0; }
+    .test-name { font-size: 14px; font-weight: 600; }
+    .test-prep { font-size: 12px; color: var(--muted); }
+    .price { font-size: 15px; font-weight: 700; color: var(--brand); white-space: nowrap; }
+
+    .empty {
+      padding: 20px 16px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .cta {
+      margin-top: 20px;
+      background: var(--brand);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cta-text { font-size: 14px; }
+    .btn {
+      background: #FFFFFF;
+      color: var(--brand);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: var(--radius);
+    }
+
+    .note { margin-top: 10px; font-size: 11px; color: var(--muted); }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <a class="back" href="./index.html">&larr; Demo Hub</a>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="mr">मराठी</button>
+        <button class="lang-btn" data-lang="hi">हिंदी</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <span class="badge" id="homeBadge">Home Collection Available</span>
+      <h1 id="labName">Sample Pathology &amp; Diagnostics</h1>
+      <p class="sub" id="labSub">Mon–Sun · 7:00 AM – 8:00 PM · Same-day digital reports for routine panels.</p>
+    </section>
+
+    <div class="search-wrap">
+      <input id="searchBox" class="search-input" type="search" placeholder="Search test (e.g. CBC, Thyroid, Lipid, Sugar)..." aria-label="Search diagnostic tests" />
+    </div>
+
+    <section class="list" id="testList" aria-label="Test Rate List"></section>
+    <p class="note" id="rateNote">Sample rates shown for layout preview only. Interactive Sample Layout · RYOM.</p>
+
+    <section class="cta">
+      <div class="cta-text" id="ctaText">Need a searchable rate list for your pathology lab?</div>
+      <a class="btn" href="https://instagram.com/ryom11.ai" target="_blank" rel="noopener noreferrer" id="ctaBtn">DM @ryom11.ai</a>
+    </section>
+
+    <footer>
+      <span>Interactive Sample Layout · RYOM</span>
+      <span>No patient reports or personal data collected</span>
+    </footer>
+  </main>
+
+  <script>
+    const copy = {
+      en: {
+        homeBadge: "Home Collection Available",
+        labName: "Sample Pathology & Diagnostics",
+        labSub: "Mon–Sun · 7:00 AM – 8:00 PM · Same-day digital reports for routine panels.",
+        placeholder: "Search test (e.g. CBC, Thyroid, Lipid, Sugar)...",
+        empty: "No matching tests found.",
+        rateNote: "Sample rates shown for layout preview only. Interactive Sample Layout · RYOM.",
+        ctaText: "Need a searchable rate list for your pathology lab?",
+        ctaBtn: "DM @ryom11.ai"
+      },
+      mr: {
+        homeBadge: "घरपोच नमुना संकलन उपलब्ध",
+        labName: "नमुना पॅथॉलॉजी व डायग्नोस्टिक्स",
+        labSub: "सोम–रवि · सकाळी ७:००–रात्री ८:०० · नियमित चाचण्यांचे अहवाल त्याच दिवशी.",
+        placeholder: "चाचणी शोधा (उदा. CBC, Thyroid, Lipid, Sugar)...",
+        empty: "कोणतीही चाचणी आढळली नाही.",
+        rateNote: "येथे दिलेले दर केवळ नमुन्यासाठी आहेत. Interactive Sample Layout · RYOM.",
+        ctaText: "तुमच्या लॅबसाठी अशी सर्च करण्यायोग्य दरपत्रक साईट हवी आहे का?",
+        ctaBtn: "DM @ryom11.ai"
+      },
+      hi: {
+        homeBadge: "होम कलेक्शन उपलब्ध",
+        labName: "नमूना पैथोलॉजी एवं डायग्नोस्टिक्स",
+        labSub: "सोम–रवि · सुबह 7:00–रात 8:00 · नियमित जांच की रिपोर्ट उसी दिन।",
+        placeholder: "टेस्ट खोजें (जैसे CBC, Thyroid, Lipid, Sugar)...",
+        empty: "कोई मिलान करने वाला टेस्ट नहीं मिला।",
+        rateNote: "यहाँ दिखाए गए दर केवल डेमो के लिए हैं। Interactive Sample Layout · RYOM.",
+        ctaText: "क्या आपकी लैब के लिए ऐसी सर्चेबल रेट लिस्ट वेबसाइट चाहिए?",
+        ctaBtn: "DM @ryom11.ai"
+      }
+    };
+
+    const tests = [
+      { key: "cbc complete blood count", en: "CBC (Complete Blood Count)", mr: "सीबीसी (संपूर्ण रक्त तपासणी)", hi: "सीबीसी (कम्प्लीट ब्लड काउंट)", prep: { en: "No fasting · Report in 4–6 hrs", mr: "उपाशी राहण्याची गरज नाही · ४–६ तासांत अहवाल", hi: "खाली पेट आवश्यक नहीं · 4–6 घंटे में रिपोर्ट" }, price: "₹350" },
+      { key: "thyroid tsh t3 t4", en: "Thyroid Profile (T3, T4, TSH)", mr: "थायरॉईड प्रोफाइल (T3, T4, TSH)", hi: "थायरॉइड प्रोफाइल (T3, T4, TSH)", prep: { en: "Morning sample preferred", mr: "सकाळचा नमुना योग्य", hi: "सुबह का सैंपल बेहतर" }, price: "₹550" },
+      { key: "lipid cholesterol profile", en: "Lipid Profile", mr: "लिपिड प्रोफाइल (कोलेस्ट्रॉल)", hi: "लिपिड प्रोफाइल (कोलेस्ट्रॉल)", prep: { en: "10–12 hrs fasting required", mr: "१०–१२ तास उपाशी राहणे आवश्यक", hi: "10–12 घंटे खाली पेट आवश्यक" }, price: "₹600" },
+      { key: "sugar glucose fasting pp", en: "Blood Sugar (Fasting / PP)", mr: "ब्लड शुगर (उपाशी / जेवणानंतर)", hi: "ब्लड शुगर (फास्टिंग / पीपी)", prep: { en: "Per test · Same-day report", mr: "प्रति चाचणी · त्याच दिवशी अहवाल", hi: "प्रति टेस्ट · उसी दिन रिपोर्ट" }, price: "₹120" },
+      { key: "hba1c diabetes", en: "HbA1c (3-Month Sugar Avg)", mr: "HbA1c (३ महिन्यांची सरासरी साखर)", hi: "HbA1c (3 महीने की औसत शुगर)", prep: { en: "No fasting required", mr: "उपाशी राहण्याची गरज नाही", hi: "खाली पेट आवश्यक नहीं" }, price: "₹450" },
+      { key: "vitamin d b12", en: "Vitamin D (25-OH)", mr: "व्हिटॅमिन डी (25-OH)", hi: "विटामिन डी (25-OH)", prep: { en: "Report in 24 hrs", mr: "२४ तासांत अहवाल", hi: "24 घंटे में रिपोर्ट" }, price: "₹950" }
+    ];
+
+    let currentLang = "en";
+    const searchBox = document.getElementById("searchBox");
+    const testList = document.getElementById("testList");
+    const buttons = document.querySelectorAll(".lang-btn");
+
+    function renderList() {
+      const q = searchBox.value.trim().toLowerCase();
+      const filtered = tests.filter(t =>
+        !q ||
+        t.key.includes(q) ||
+        t.en.toLowerCase().includes(q) ||
+        t.mr.includes(q) ||
+        t.hi.includes(q)
+      );
+
+      if (!filtered.length) {
+        testList.innerHTML = `<div class="empty">${copy[currentLang].empty}</div>`;
+        return;
+      }
+
+      testList.innerHTML = filtered.map(t => `
+        <div class="item">
+          <div>
+            <div class="test-name">${t[currentLang]}</div>
+            <div class="test-prep">${t.prep[currentLang]}</div>
+          </div>
+          <div class="price">${t.price}</div>
+        </div>
+      `).join("");
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      const d = copy[lang];
+      document.documentElement.lang = lang;
+      document.getElementById("homeBadge").textContent = d.homeBadge;
+      document.getElementById("labName").textContent = d.labName;
+      document.getElementById("labSub").textContent = d.labSub;
+      searchBox.placeholder = d.placeholder;
+      document.getElementById("rateNote").textContent = d.rateNote;
+      document.getElementById("ctaText").textContent = d.ctaText;
+      document.getElementById("ctaBtn").textContent = d.ctaBtn;
+      buttons.forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      renderList();
+    }
+
+    searchBox.addEventListener("input", renderList);
+    buttons.forEach(btn => btn.addEventListener("click", () => setLang(btn.dataset.lang)));
+    setLang("en");
+  </script>
+</body>
+</html>

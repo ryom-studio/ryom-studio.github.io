@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UP Medical Store / Pharmacy Demo — RYOM</title>
+  <style>
+    :root {
+      --bg: #F8F9F7;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --line: #E2E8F0;
+      --brand: #103B29;
+      --accent: #B48E43;
+      --ok-bg: #E6F2EC;
+      --ok-ink: #103B29;
+      --low-bg: #FEF3C7;
+      --low-ink: #92400E;
+      --radius: 4px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+
+    .back { font-size: 13px; font-weight: 600; color: var(--brand); text-decoration: none; }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 3px 8px;
+      background: var(--surface);
+      border-radius: var(--radius);
+    }
+
+    header h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+    header p { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .panel-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .panel h2 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+    .kv { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
+    .kv strong { color: var(--ink); font-weight: 600; }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      background: #F1F5F9;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .status {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius);
+    }
+
+    .status-ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .status-low { background: var(--low-bg); color: var(--low-ink); }
+
+    .note { font-size: 11px; color: var(--muted); margin-bottom: 20px; }
+
+    .cta {
+      background: var(--brand);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cta p { font-size: 14px; }
+    .btn {
+      background: #FFFFFF;
+      color: var(--brand);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: var(--radius);
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <a class="back" href="./index.html">&larr; Demo Hub</a>
+      <span class="pill">UP FSDA 4-Point Layout</span>
+    </div>
+
+    <header>
+      <h1>Sample Medical Store &amp; Pharmacy</h1>
+      <p>Structured public-disclosure layout illustrating licence, pharmacist, weekly stock, and PTR/PTC rate display.</p>
+    </header>
+
+    <section class="grid-2" aria-label="Licence and Pharmacist">
+      <div class="panel">
+        <div class="panel-num">01 · Drug Licence</div>
+        <h2>Licensing Details</h2>
+        <div class="kv">
+          <div><strong>Form 20B / 21B:</strong> UP-LKO-20B-00000 (Sample)</div>
+          <div><strong>Validity:</strong> Up to 31 Dec 2028</div>
+          <div><strong>Category:</strong> Retail / Wholesale Chemist</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-num">02 · Registered Pharmacist</div>
+        <h2>Pharmacist on Duty</h2>
+        <div class="kv">
+          <div><strong>Name:</strong> [Pharmacist Name], B.Pharm</div>
+          <div><strong>UPPC Reg. No.:</strong> UPPC-00000 (Sample)</div>
+          <div><strong>Store Hours:</strong> 8:30 AM – 10:00 PM Daily</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="panel-num" style="margin-bottom:6px;">03 · Weekly Stock &amp; 04 · PTR / PTC Pricing</div>
+    <div class="table-wrap" role="region" aria-label="Weekly Stock and PTR/PTC Table">
+      <table>
+        <thead>
+          <tr>
+            <th>Item (Sample)</th>
+            <th>Pack</th>
+            <th>Weekly Stock</th>
+            <th>PTR (₹)</th>
+            <th>PTC (₹)</th>
+            <th>MRP (₹)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Paracetamol 500 mg</td>
+            <td>15 Tabs</td>
+            <td><span class="status status-ok">In Stock</span></td>
+            <td>14.50</td>
+            <td>16.80</td>
+            <td>22.00</td>
+          </tr>
+          <tr>
+            <td>ORS Electrolyte Sachet</td>
+            <td>21.8 g</td>
+            <td><span class="status status-ok">In Stock</span></td>
+            <td>16.20</td>
+            <td>18.50</td>
+            <td>24.00</td>
+          </tr>
+          <tr>
+            <td>Cetirizine 10 mg</td>
+            <td>10 Tabs</td>
+            <td><span class="status status-low">Low Stock</span></td>
+            <td>11.40</td>
+            <td>13.20</td>
+            <td>19.00</td>
+          </tr>
+          <tr>
+            <td>Amoxicillin + Clavulanate 625</td>
+            <td>6 Tabs</td>
+            <td><span class="status status-ok">In Stock</span></td>
+            <td>92.00</td>
+            <td>104.50</td>
+            <td>134.00</td>
+          </tr>
+          <tr>
+            <td>Pantoprazole 40 mg</td>
+            <td>15 Tabs</td>
+            <td><span class="status status-ok">In Stock</span></td>
+            <td>68.00</td>
+            <td>78.40</td>
+            <td>112.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">PTR = Price to Retailer · PTC = Price to Chemist/Stockist. Placeholder figures for layout demonstration only. Interactive Sample Layout · RYOM.</p>
+
+    <section class="cta">
+      <p>Need a clean UP FSDA-ready display page for your medical store?</p>
+      <a class="btn" href="https://instagram.com/ryom11.ai" target="_blank" rel="noopener noreferrer">DM @ryom11.ai</a>
+    </section>
+
+    <footer>
+      <span>Interactive Sample Layout · RYOM</span>
+      <span>Verify current UP FSDA requirements before publishing live rates</span>
+    </footer>
+  </main>
+</body>
+</html>

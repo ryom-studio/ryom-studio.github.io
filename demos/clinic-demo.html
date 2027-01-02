@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Single-Doctor Clinic Demo — RYOM</title>
+  <style>
+    :root {
+      --bg: #F8F9F7;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --line: #E2E8F0;
+      --brand: #103B29;
+      --accent: #B48E43;
+      --radius: 4px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 680px; margin: 0 auto; padding: 20px 16px 48px; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+
+    .back {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--brand);
+      text-decoration: none;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--brand);
+      color: #FFFFFF;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .sub { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .meta-label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin: 20px 0 10px;
+    }
+
+    .rate-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .rate-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--line);
+      gap: 12px;
+    }
+
+    .rate-row:last-child { border-bottom: 0; }
+    .service-name { font-size: 14px; font-weight: 600; }
+    .service-note { font-size: 12px; color: var(--muted); }
+    .price { font-size: 15px; font-weight: 700; color: var(--brand); white-space: nowrap; }
+
+    .booking-box {
+      margin-top: 20px;
+      background: var(--brand);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .booking-box h2 { font-size: 17px; margin-bottom: 6px; }
+    .booking-box p { font-size: 13px; color: #E2E8F0; margin-bottom: 14px; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn-primary, .btn-secondary {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+    }
+
+    .btn-primary { background: #FFFFFF; color: var(--brand); }
+    .btn-secondary { border-color: rgba(255,255,255,0.4); color: #FFFFFF; }
+
+    .note {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <a class="back" href="./index.html">&larr; Demo Hub</a>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="mr">मराठी</button>
+        <button class="lang-btn" data-lang="hi">हिंदी</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="eyebrow" id="eyebrow">General &amp; Family Clinic</div>
+      <h1 id="clinicName">Sample Physician Clinic</h1>
+      <p class="sub" id="clinicSub">Dr. [Name], MBBS, MD — Registration No. [Sample]</p>
+      <div class="meta-row">
+        <div>
+          <div class="meta-label" id="lblTimings">OPD Timings</div>
+          <div id="valTimings">Mon–Sat · 9:30 AM – 1:30 PM &amp; 5:30 PM – 8:30 PM</div>
+        </div>
+        <div>
+          <div class="meta-label" id="lblLocation">Location</div>
+          <div id="valLocation">Station Road, [City], Maharashtra</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-title" id="rateHeading">Indicative Consultation &amp; Procedure Rates</div>
+    <section class="rate-card" id="rateList" aria-label="Clinic Rate Card"></section>
+    <p class="note" id="rateNote">Sample rates shown for layout preview only. Interactive Sample Layout · RYOM.</p>
+
+    <section class="booking-box">
+      <h2 id="bookTitle">Book an Appointment</h2>
+      <p id="bookDesc">Confirm slot availability directly via phone or WhatsApp. No patient records are stored on this demo page.</p>
+      <div class="actions">
+        <a class="btn-primary" href="https://instagram.com/ryom11.ai" target="_blank" rel="noopener noreferrer" id="btnPrimary">Request Similar Site · @ryom11.ai</a>
+        <a class="btn-secondary" href="./index.html" id="btnSecondary">View Other Demos</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>Interactive Sample Layout · RYOM</span>
+      <span>Prepared for pricing-transparency readiness</span>
+    </footer>
+  </main>
+
+  <script>
+    const copy = {
+      en: {
+        eyebrow: "General & Family Clinic",
+        clinicName: "Sample Physician Clinic",
+        clinicSub: "Dr. [Name], MBBS, MD — Registration No. [Sample]",
+        lblTimings: "OPD Timings",
+        valTimings: "Mon–Sat · 9:30 AM – 1:30 PM & 5:30 PM – 8:30 PM",
+        lblLocation: "Location",
+        valLocation: "Station Road, [City], Maharashtra",
+        rateHeading: "Indicative Consultation & Procedure Rates",
+        rateNote: "Sample rates shown for layout preview only. Interactive Sample Layout · RYOM.",
+        bookTitle: "Book an Appointment",
+        bookDesc: "Confirm slot availability directly via phone or WhatsApp. No patient records are stored on this demo page.",
+        btnPrimary: "Request Similar Site · @ryom11.ai",
+        btnSecondary: "View Other Demos",
+        rates: [
+          { name: "First OPD Consultation", note: "General check-up & prescription", price: "₹300" },
+          { name: "Follow-up Consultation", note: "Within 7 days of initial visit", price: "₹150" },
+          { name: "12-Lead ECG", note: "Includes printout & review", price: "₹250" },
+          { name: "Digital X-Ray (Single View)", note: "Chest / limb standard view", price: "₹400" },
+          { name: "Blood Sugar (RBS / Glucometer)", note: "Instant chair-side reading", price: "₹60" },
+          { name: "Nebulization Session", note: "Single sitting (medicine extra)", price: "₹120" }
+        ]
+      },
+      mr: {
+        eyebrow: "जनरल व फॅमिली क्लिनिक",
+        clinicName: "नमुना फिजिशियन क्लिनिक",
+        clinicSub: "डॉ. [नाव], MBBS, MD — नोंदणी क्र. [नमुना]",
+        lblTimings: "ओपीडी वेळ",
+        valTimings: "सोम–शनि · सकाळी ९:३०–१:३० व संध्या. ५:३०–८:३०",
+        lblLocation: "पत्ता",
+        valLocation: "स्टेशन रोड, [शहर], महाराष्ट्र",
+        rateHeading: "अंदाजित तपासणी व सेवा दरपत्रक",
+        rateNote: "येथे दिलेले दर केवळ नमुन्यासाठी आहेत. Interactive Sample Layout · RYOM.",
+        bookTitle: "अपॉइंटमेंट बुक करा",
+        bookDesc: "फोन किंवा व्हॉट्सॲपद्वारे थेट वेळेची खात्री करा. या डेमो पेजवर कोणतीही रुग्ण माहिती साठवली जात नाही.",
+        btnPrimary: "अशी वेबसाईट बनवा · @ryom11.ai",
+        btnSecondary: "इतर डेमो पहा",
+        rates: [
+          { name: "पहिली ओपीडी तपासणी", note: "सामान्य तपासणी व प्रिस्क्रिप्शन", price: "₹300" },
+          { name: "फॉलो-अप तपासणी", note: "पहिल्या भेटीपासून ७ दिवसांच्या आत", price: "₹150" },
+          { name: "१२-लीड ईसीजी (ECG)", note: "प्रिंटआउट व डॉक्टरांचे परीक्षण", price: "₹250" },
+          { name: "डिजिटल एक्स-रे (एक व्ह्यू)", note: "छाती / हाड सामान्य तपासणी", price: "₹400" },
+          { name: "ब्लड शुगर (ग्लुकोमीटर)", note: "तत्काळ रक्तातील साखर तपासणी", price: "₹60" },
+          { name: "नेब्युलायझेशन सत्र", note: "एक वेळ (औषध वेगळे)", price: "₹120" }
+        ]
+      },
+      hi: {
+        eyebrow: "जनरल एवं फैमिली क्लिनिक",
+        clinicName: "नमूना फिजिशियन क्लिनिक",
+        clinicSub: "डॉ. [नाम], MBBS, MD — पंजीकरण सं. [नमूना]",
+        lblTimings: "ओपीडी समय",
+        valTimings: "सोम–शनि · सुबह 9:30–1:30 व शाम 5:30–8:30",
+        lblLocation: "पता",
+        valLocation: "स्टेशन रोड, [शहर], महाराष्ट्र",
+        rateHeading: "परामर्श एवं जांच का अनुमानित दर पत्रक",
+        rateNote: "यहाँ दिखाए गए दर केवल डेमो के लिए हैं। Interactive Sample Layout · RYOM.",
+        bookTitle: "अपॉइंटमेंट बुक करें",
+        bookDesc: "फोन या व्हाट्सएप के माध्यम से समय की पुष्टि करें। इस डेमो पेज पर कोई रोगी डेटा सहेजा नहीं जाता।",
+        btnPrimary: "ऐसी वेबसाइट बनवाएं · @ryom11.ai",
+        btnSecondary: "अन्य डेमो देखें",
+        rates: [
+          { name: "प्रथम ओपीडी परामर्श", note: "सामान्य जांच व प्रिस्क्रिप्शन", price: "₹300" },
+          { name: "फॉलो-अप परामर्श", note: "पहली विज़िट के 7 दिनों के भीतर", price: "₹150" },
+          { name: "12-लीड ईसीजी (ECG)", note: "प्रिंटआउट व समीक्षा सहित", price: "₹250" },
+          { name: "डिजिटल एक्स-रे (सिंगल व्यू)", note: "चेस्ट / लिम्ब सामान्य व्यू", price: "₹400" },
+          { name: "ब्लड शुगर (ग्लूकोमीटर)", note: "तुरंत रीडिंग", price: "₹60" },
+          { name: "नेबुलाइज़ेशन सत्र", note: "एक बार (दवा अलग)", price: "₹120" }
+        ]
+      }
+    };
+
+    const rateList = document.getElementById("rateList");
+    const buttons = document.querySelectorAll(".lang-btn");
+
+    function render(lang) {
+      const d = copy[lang];
+      document.documentElement.lang = lang;
+      document.getElementById("eyebrow").textContent = d.eyebrow;
+      document.getElementById("clinicName").textContent = d.clinicName;
+      document.getElementById("clinicSub").textContent = d.clinicSub;
+      document.getElementById("lblTimings").textContent = d.lblTimings;
+      document.getElementById("valTimings").textContent = d.valTimings;
+      document.getElementById("lblLocation").textContent = d.lblLocation;
+      document.getElementById("valLocation").textContent = d.valLocation;
+      document.getElementById("rateHeading").textContent = d.rateHeading;
+      document.getElementById("rateNote").textContent = d.rateNote;
+      document.getElementById("bookTitle").textContent = d.bookTitle;
+      document.getElementById("bookDesc").textContent = d.bookDesc;
+      document.getElementById("btnPrimary").textContent = d.btnPrimary;
+      document.getElementById("btnSecondary").textContent = d.btnSecondary;
+
+      rateList.innerHTML = d.rates.map(item => `
+        <div class="rate-row">
+          <div>
+            <div class="service-name">${item.name}</div>
+            <div class="service-note">${item.note}</div>
+          </div>
+          <div class="price">${item.price}</div>
+        </div>
+      `).join("");
+
+      buttons.forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+    }
+
+    buttons.forEach(btn => btn.addEventListener("click", () => render(btn.dataset.lang)));
+    render("en");
+  </script>
+</body>
+</html>
